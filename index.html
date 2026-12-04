@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="صفحة بحثية عن الأمن السيبراني: المفهوم، أهم التهديدات، وطرق الحماية. إعداد اسلام محمد الشحات احمد.">
+<title>الأمن السيبراني: المفهوم والتهديدات وطرق الحماية</title>
+
+<style>
+/* ===================== 1. المتغيرات العامة ===================== */
+:root {
+  --bg: #f6f9fb;
+  --surface: #ffffff;
+  --ink: #12232e;
+  --muted: #5a7382;
+  --brand: #0f766e;
+  --brand-2: #14b8a6;
+  --brand-soft: #e6f4f2;
+  --line: #e3eaf0;
+  --shadow: 0 10px 30px rgba(18, 35, 46, 0.08);
+  --radius: 18px;
+}
+
+html[data-theme="dark"] {
+  --bg: #0e1519;
+  --surface: #152027;
+  --ink: #e8f1f5;
+  --muted: #9fb4c0;
+  --brand: #2dd4bf;
+  --brand-2: #5eead4;
+  --brand-soft: #12292b;
+  --line: #22323b;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ===================== 2. إعادة الضبط ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.9;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===================== 3. التخطيط العام ===================== */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===================== 4. الشريط العلوي ===================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 12px rgba(18, 35, 46, 0.05);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--brand);
+  white-space: nowrap;
+}
+
+.topnav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.topnav a:hover {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+
+/* ===================== 5. العنوان الرئيسي ===================== */
+.hero {
+  padding: 64px 0 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.5;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 680px;
+  margin: 0 auto 26px;
+}
+
+.chips {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background-color: var(--brand-soft);
+  color: var(--brand);
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===================== 6. الأقسام ===================== */
+.section {
+  margin: 56px 0;
+}
+
+.section h2 {
+  font-size: 26px;
+  margin-bottom: 18px;
+  padding-right: 14px;
+  border-right: 5px solid var(--brand);
+  line-height: 1.5;
+}
+
+.section p {
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+/* ===================== 7. البطاقات ===================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-2);
+  box-shadow: 0 16px 34px rgba(15, 118, 110, 0.16);
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+  color: var(--brand);
+}
+
+.card p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ===================== 8. الجدول ===================== */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background-color: var(--brand);
+  color: #ffffff;
+  text-align: right;
+  padding: 14px 16px;
+  font-size: 16px;
+}
+
+tbody td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--brand-soft);
+}
+
+/* ===================== 9. القوائم ===================== */
+.checklist {
+  list-style: none;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.checklist li {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 16px;
+  position: relative;
+  padding-right: 46px;
+}
+
+.checklist li::before {
+  content: "✓";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* ===================== 10. الأزرار والتفاعل ===================== */
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--brand);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  background-color: var(--brand-2);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--brand);
+  border: 2px solid var(--brand);
+}
+
+.btn-ghost:hover {
+  background-color: var(--brand-soft);
+  color: var(--brand);
+}
+
+.welcome-box {
+  display: none;
+  margin-top: 20px;
+  background-color: var(--brand-soft);
+  border-right: 5px solid var(--brand);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.welcome-box.show {
+  display: block;
+}
+
+.welcome-box p {
+  margin: 0;
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* ===================== 11. التذييل ===================== */
+.footer {
+  margin-top: 70px;
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.footer strong {
+  color: var(--brand);
+}
+
+/* ===================== 13. التجاوب مع الشاشات الصغيرة ===================== */
+@media (max-width: 720px) {
+  body {
+    font-size: 16px;
+  }
+
+  .topnav {
+    display: none;
+  }
+
+  .hero {
+    padding: 44px 0 16px;
+  }
+
+  .section {
+    margin: 40px 0;
+  }
+
+  .section h2 {
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== الشريط العلوي ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">الأمن السيبراني</span>
+    <nav class="topnav">
+      <a href="#intro">المقدمة</a>
+      <a href="#concept">المفهوم</a>
+      <a href="#threats">التهديدات</a>
+      <a href="#protect">الحماية</a>
+      <a href="#refs">المراجع</a>
+    </nav>
+    <button class="btn btn-ghost" id="themeBtn" type="button" style="padding:8px 18px;font-size:14px;">الوضع الليلي</button>
+  </div>
+</header>
+
+<!-- ===== العنوان الرئيسي ===== -->
+<div class="container">
+  <section class="hero">
+    <h1>الأمن السيبراني: المفهوم والتهديدات وطرق الحماية</h1>
+    <p>صفحة بحثية موجزة تشرح معنى الأمن السيبراني، وأهم التهديدات التي تواجه مستخدمي الإنترنت، وأبسط الطرق التي تحمي بها نفسك وبياناتك.</p>
+    <div class="chips">
+      <span class="chip">إعداد: اسلام محمد الشحات احمد</span>
+      <span class="chip">الرقم المرجعي: 2502137</span>
+    </div>
+  </section>
+
+  <!-- ===== المقدمة ===== -->
+  <section class="section id="intro">
+    <h2>المقدمة</h2>
+    <p>أصبحت الحاسبات والهواتف جزءًا أساسيًا من حياتنا اليومية، فنحن ندرس ونعمل ونتواصل وندفع الفواتير من خلالها. ومع هذا الاعتماد المتزايد على الإنترنت ظهرت مخاطر جديدة تهدد خصوصية الأفراد وأموالهم وبياناتهم الشخصية.</p>
+    <p>ومن هنا جاء علم الأمن السيبراني ليكون الدرع الذي يحمي هذه البيانات من محاولات الاختراق والاستغلال، ولذلك أصبح فهم أساسياته ضرورة لكل مستخدم للإنترنت، وليس للشركات الكبيرة وحدها.</p>
+  </section>
+
+  <!-- ===== المفهوم ===== -->
+  <section class="section id="concept">
+    <h2>ما هو الأمن السيبراني؟</h2>
+    <p>الأمن السيبراني هو مجموعة من الممارسات والأدوات والسياسات التي تُستخدم لحماية الأنظمة والشبكات والبرامج والبيانات من الهجمات الرقمية. ويهدف في المقام الأول إلى تحقيق ثلاثة أهداف أساسية:</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>السرية</h3>
+        <p>ضمان ألا يطّلع على البيانات إلا الأشخاص المصرح لهم بها، بحيث تبقى المعلومات الحساسة بعيدة عن أعين المتطفلين.</p>
+      </div>
+      <div class="card">
+        <h3>السلامة</h3>
+        <p>ضمان أن البيانات صحيحة ولم يتم تعديلها أو تدميرها بشكل غير مشروع، سواء أثناء تخزينها أو أثناء نقلها.</p>
+      </div>
+      <div class="card">
+        <h3>التوافر</h3>
+        <p>ضمان إتاحة الأنظمة والبيانات للمستخدمين الشرعيين في الوقت الذي يحتاجون إليه، دون توقف أو انقطاع.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== التهديدات ===== -->
+  <section class="section id="threats">
+    <h2>أهم التهديدات السيبرانية</h2>
+    <p>تتنوع الهجمات التي يتعرض لها مستخدمو الإنترنت، ومن أكثرها شيوعًا ما يلي:</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>التصيد الاحتيالي</h3>
+        <p>رسائل أو روابط مزيفة تنتحل صفة جهة موثوقة مثل البنك أو شركة شحن، بهدف دفع المستخدم لإدخال كلمة المرور أو بيانات البطاقة.</p>
+      </div>
+      <div class="card">
+        <h3>البرمجيات الخبيثة</h3>
+        <p>برامج تُثبَّت على الجهاز دون علم صاحبه، فتقوم بالتجسس على النشاط أو إتلاف الملفات أو سرقة البيانات.</p>
+      </div>
+      <div class="card">
+        <h3>برامج الفدية</h3>
+        <p>نوع خطير من البرمجيات الخبيثة يشفّر ملفات الضحية بالكامل، ثم يطلب مبلغًا ماليًا مقابل إعادة فك التشفير.</p>
+      </div>
+      <div class="card">
+        <h3>الهندسة الاجتماعية</h3>
+        <p>استغلال الثقة البشرية بدلًا من الثغرات التقنية، عبر اتصال أو رسالة تبدو بريئة لانتزاع معلومات حساسة من الضحية.</p>
+      </div>
+      <div class="card">
+        <h3>هجمات حجب الخدمة</h3>
+        <p>إغراق الخادم بعدد ضخم من الطلبات الوهمية حتى يتوقف عن الاستجابة للمستخدمين الحقيقيين.</p>
+      </div>
+      <div class="card">
+        <h3>كلمات المرور الضعيفة</h3>
+        <p>استخدام كلمة مرور قصيرة أو مكررة بين الحسابات يجعل اختراقها مسألة وقت فقط مع أدوات التخمين الآلي.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== جدول ===== -->
+  <section class="section>
+    <h2>مقارنة بين التهديدات وطرق الحماية</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>التهديد</th>
+            <th>كيف يحدث</th>
+            <th>كيف تحمي نفسك</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>التصيد الاحتيالي</td>
+            <td>رسالة أو رابط ينتحل صفة جهة موثوقة</td>
+            <td>تحقّق من عنوان المرسل ولا تضغط على الروابط المجهولة</td>
+          </tr>
+          <tr>
+            <td>البرمجيات الخبيثة</td>
+            <td>تحميل ملف أو تطبيق من مصدر غير موثوق</td>
+            <td>التحميل من المتاجر الرسمية وتحديث برنامج الحماية</td>
+          </tr>
+          <tr>
+            <td>برامج الفدية</td>
+            <td>تشفير الملفات وطلب فدية مالية</td>
+            <td>نسخة احتياطية دورية على قرص خارجي أو سحابة</td>
+          </tr>
+          <tr>
+            <td>الهندسة الاجتماعية</td>
+            <td>استغلال الثقة عبر اتصال أو رسالة مقنعة</td>
+            <td>لا تشارك بياناتك مع أي شخص يطلبها دون تحقق</td>
+          </tr>
+          <tr>
+            <td>حجب الخدمة</td>
+            <td>إغراق الخادم بطلبات وهمية</td>
+            <td>استخدام خدمات حماية وتوزيع الحمل لدى مزود الخدمة</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== الحماية ===== -->
+  <section class="section id="protect">
+    <h2>نصائح عملية للحماية</h2>
+    <p>لا تحتاج إلى خبرة تقنية لتقلل من خطر تعرضك للاختراق، فبعض العادات البسيطة تصنع فرقًا كبيرًا:</p>
+
+    <ul class="checklist">
+      <li>استخدم كلمة مرور قوية ومختلفة لكل حساب.</li>
+      <li>فعّل التحقق بخطوتين على البريد والحسابات المهمة.</li>
+      <li>لا تضغط على روابط مجهولة المصدر في الرسائل.</li>
+      <li>حدّث نظام التشغيل والتطبيقات بشكل منتظم.</li>
+      <li>احتفظ بنسخة احتياطية من الملفات المهمة.</li>
+      <li>لا تشارك بياناتك الشخصية مع مواقع غير موثوقة.</li>
+    </ul>
+
+    <div class="actions">
+      <button class="btn" id="welcomeBtn" type="button">رسالة ترحيب للزائر</button>
+      <button class="btn btn-ghost" id="refsBtn" type="button">إخفاء / إظهار المراجع</button>
+    </div>
+
+    <div class="welcome-box" id="welcomeBox">
+      <p id="welcomeText"></p>
+    </div>
+  </section>
+
+  <!-- ===== الخاتمة ===== -->
+  <section class="section>
+    <h2>الخاتمة</h2>
+    <p>الأمن السيبراني ليس مسؤولية الشركات والحكومات وحدها، بل مسؤولية كل مستخدم للإنترنت. فالوعي بالمخاطر، واتباع العادات الآمنة، والحرص على تحديث الأنظمة، كلها خطوات صغيرة تحمي بياناتك وخصوصيتك من أخطار كبيرة.</p>
+  </section>
+
+  <!-- ===== المراجع ===== -->
+  <section class="section id="refs">
+    <h2>المراجع</h2>
+    <div id="refsBody">
+      <div class="grid">
+        <div class="card">
+          <h3>إطار NIST للأمن السيبراني</h3>
+          <p>الإطار المرجعي العالمي لإدارة مخاطر الأمن السيبراني.</p>
+          <p><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener" style="color:var(--brand);">www.nist.gov/cyberframework</a></p>
+        </div>
+        <div class="card">
+          <h3>منظمة OWASP</h3>
+          <p>مراجع مفتوحة عن ثغرات تطبيقات الويب وطرق الحماية منها.</p>
+          <p><a href="https://owasp.org/" target="_blank" rel="noopener" style="color:var(--brand);">owasp.org</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== التذييل ===== -->
+<footer class="footer">
+  <div class="container">
+    <p>إعداد الطالب: <strong>اسلام محمد الشحات احمد</strong> — الرقم المرجعي: <strong>2502137</strong></p>
+    <p>صفحة بحثية تعليمية — 2026</p>
+  </div>
+</footer>
+
+<script>
+/* ===================== 1. الوضع الليلي ===================== */
+var themeBtn = document.getElementById("themeBtn");
+var htmlEl = document.documentElement;
+
+themeBtn.addEventListener("click", function () {
+  if (htmlEl.getAttribute("data-theme") === "dark") {
+    htmlEl.setAttribute("data-theme", "light");
+    themeBtn.textContent = "الوضع الليلي";
+  } else {
+    htmlEl.setAttribute("data-theme", "dark");
+    themeBtn.textContent = "الوضع النهاري";
+  }
+});
+
+/* ===================== 2. زر رسالة الترحيب ===================== */
+var welcomeBtn = document.getElementById("welcomeBtn");
+var welcomeBox = document.getElementById("welcomeBox");
+var welcomeText = document.getElementById("welcomeText");
+
+var messages = [
+  "أهلًا بك في صفحة الأمن السيبراني! نتمنى لك قراءة ممتعة.",
+  "هل تعلم أن كلمة مرور قوية هي أبسط خطوة لحماية حساباتك؟",
+  "لا تضغط على أي رابط قبل أن تتأكد من مصدره.",
+  "شكرًا لزيارتك! تذكّر: الوعي هو خط الدفاع الأول."
+];
+
+var counter = 0;
+
+welcomeBtn.addEventListener("click", function () {
+  welcomeText.textContent = messages[counter % messages.length];
+  welcomeBox.classList.add("show");
+  counter = counter + 1;
+});
+
+/* ===================== 3. إخفاء وإظهار المراجع ===================== */
+var refsBtn = document.getElementById("refsBtn");
+var refsBody = document.getElementById("refsBody");
+
+refsBtn.addEventListener("click", function () {
+  if (refsBody.style.display === "none") {
+    refsBody.style.display = "block";
+  } else {
+    refsBody.style.display = "none";
+  }
+});
+
+</script>
+
+</body>
+</html>
