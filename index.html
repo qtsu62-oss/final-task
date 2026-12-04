@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="صفحة بحثية عن الأمن السيبراني: المفهوم، أهم التهديدات، وطرق الحماية. إعداد اسلام محمد الشحات احمد.">
-<title>الأمن السيبراني: المفهوم والتهديدات وطرق الحماية</title>
+<meta name="description" content="صفحة بحثية عن استضافة المواقع والدومينات ونظام DNS. إعداد إسلام محمد الشحات أحمد.">
+<title>استضافة المواقع والدومينات | إسلام محمد الشحات أحمد</title>
 
 <style>
 /* ===================== 1. المتغيرات العامة ===================== */
@@ -13,9 +13,9 @@
   --surface: #ffffff;
   --ink: #12232e;
   --muted: #5a7382;
-  --brand: #0f766e;
-  --brand-2: #14b8a6;
-  --brand-soft: #e6f4f2;
+  --brand: #1d4ed8;
+  --brand-2: #3b82f6;
+  --brand-soft: #e8effd;
   --line: #e3eaf0;
   --shadow: 0 10px 30px rgba(18, 35, 46, 0.08);
   --radius: 18px;
@@ -26,9 +26,9 @@ html[data-theme="dark"] {
   --surface: #152027;
   --ink: #e8f1f5;
   --muted: #9fb4c0;
-  --brand: #2dd4bf;
-  --brand-2: #5eead4;
-  --brand-soft: #12292b;
+  --brand: #60a5fa;
+  --brand-2: #93c5fd;
+  --brand-soft: #16273d;
   --line: #22323b;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
@@ -116,7 +116,7 @@ body {
 }
 
 .hero h1 {
-  font-size: clamp(28px, 5vw, 42px);
+  font-size: clamp(26px, 4.6vw, 40px);
   line-height: 1.5;
   margin-bottom: 18px;
   color: var(--ink);
@@ -125,7 +125,7 @@ body {
 .hero p {
   color: var(--muted);
   font-size: 18px;
-  max-width: 680px;
+  max-width: 700px;
   margin: 0 auto 26px;
 }
 
@@ -158,6 +158,12 @@ body {
   line-height: 1.5;
 }
 
+.section h3 {
+  font-size: 20px;
+  margin: 0 0 10px;
+  color: var(--brand);
+}
+
 .section p {
   margin-bottom: 14px;
   color: var(--ink);
@@ -166,7 +172,7 @@ body {
 /* ===================== 7. البطاقات ===================== */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 18px;
   margin-top: 22px;
 }
@@ -183,7 +189,7 @@ body {
 .card:hover {
   transform: translateY(-4px);
   border-color: var(--brand-2);
-  box-shadow: 0 16px 34px rgba(15, 118, 110, 0.16);
+  box-shadow: 0 16px 34px rgba(29, 78, 216, 0.16);
 }
 
 .card h3 {
@@ -234,34 +240,64 @@ tbody tr:nth-child(even) {
   background-color: var(--brand-soft);
 }
 
-/* ===================== 9. القوائم ===================== */
-.checklist {
+/* ===================== 9. الخطوات والصور ===================== */
+.steps {
   list-style: none;
+  counter-reset: step;
   margin-top: 18px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
-.checklist li {
+.steps li {
+  counter-increment: step;
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 14px 18px;
+  padding: 14px 60px 14px 18px;
   font-size: 16px;
   position: relative;
-  padding-right: 46px;
 }
 
-.checklist li::before {
-  content: "✓";
+.steps li::before {
+  content: counter(step);
   position: absolute;
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--brand);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--brand);
+  color: #ffffff;
+  font-size: 14px;
   font-weight: 700;
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.figure {
+  margin-top: 22px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.figure svg {
+  width: 100%;
+  height: auto;
+  max-width: 600px;
+}
+
+.figure figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--muted);
 }
 
 /* ===================== 10. الأزرار والتفاعل ===================== */
@@ -323,7 +359,32 @@ tbody tr:nth-child(even) {
   font-weight: 600;
 }
 
-/* ===================== 11. التذييل ===================== */
+/* ===================== 11. المراجع ===================== */
+.refs {
+  list-style: none;
+  margin-top: 18px;
+}
+
+.refs li {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.refs a {
+  color: var(--brand);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.refs a:hover {
+  text-decoration: underline;
+}
+
+/* ===================== 12. التذييل ===================== */
 .footer {
   margin-top: 70px;
   border-top: 1px solid var(--line);
@@ -375,146 +436,124 @@ tbody tr:nth-child(even) {
 <!-- ===== الشريط العلوي ===== -->
 <header class="topbar">
   <div class="topbar-inner">
-    <span class="brand">الأمن السيبراني</span>
+    <span class="brand">استضافة المواقع</span>
     <nav class="topnav">
       <a href="#intro">المقدمة</a>
-      <a href="#concept">المفهوم</a>
-      <a href="#threats">التهديدات</a>
-      <a href="#protect">الحماية</a>
+      <a href="#hosting">الاستضافة</a>
+      <a href="#steps">الخطوات</a>
+      <a href="#compare">المقارنة</a>
       <a href="#refs">المراجع</a>
     </nav>
     <button class="btn btn-ghost" id="themeBtn" type="button" style="padding:8px 18px;font-size:14px;">الوضع الليلي</button>
   </div>
 </header>
 
-<!-- ===== العنوان الرئيسي ===== -->
 <div class="container">
+
+  <!-- ===== العنوان ===== -->
   <section class="hero">
-    <h1>الأمن السيبراني: المفهوم والتهديدات وطرق الحماية</h1>
-    <p>صفحة بحثية موجزة تشرح معنى الأمن السيبراني، وأهم التهديدات التي تواجه مستخدمي الإنترنت، وأبسط الطرق التي تحمي بها نفسك وبياناتك.</p>
+    <h1>استضافة المواقع والدومينات: إزاي المواقع بتشتغل وبيكون ليها عنوان على الإنترنت؟</h1>
+    <p>صفحة بحثية تشرح فكرة الاستضافة والدومين ونظام DNS، وإزاي الاتنين بيشتغلوا مع بعض عشان توصل لأي موقع في ثواني.</p>
     <div class="chips">
-      <span class="chip">إعداد: اسلام محمد الشحات احمد</span>
-      <span class="chip">الرقم المرجعي: 2502137</span>
+      <span class="chip">اسم الطالب: إسلام محمد الشحات أحمد</span>
+      <span class="chip">الرقم الجامعي: 2502137</span>
+      <span class="chip">المقرر: تطبيقات الإنترنت والمنصات الإلكترونية</span>
     </div>
   </section>
 
   <!-- ===== المقدمة ===== -->
-  <section class="section id="intro">
+  <section class="section" id="intro">
     <h2>المقدمة</h2>
-    <p>أصبحت الحاسبات والهواتف جزءًا أساسيًا من حياتنا اليومية، فنحن ندرس ونعمل ونتواصل وندفع الفواتير من خلالها. ومع هذا الاعتماد المتزايد على الإنترنت ظهرت مخاطر جديدة تهدد خصوصية الأفراد وأموالهم وبياناتهم الشخصية.</p>
-    <p>ومن هنا جاء علم الأمن السيبراني ليكون الدرع الذي يحمي هذه البيانات من محاولات الاختراق والاستغلال، ولذلك أصبح فهم أساسياته ضرورة لكل مستخدم للإنترنت، وليس للشركات الكبيرة وحدها.</p>
+    <p>كل موقع بنفتحه على الإنترنت لازم يكون متخزن على جهاز متصل بالإنترنت على طول، واسمه <strong>السيرفر</strong>. وكمان لازم يكون له عنوان نكتبه في المتصفح عشان نوصله. في البحث ده هشرح فكرة <strong>الاستضافة</strong> و<strong>الدومين</strong> وإزاي الاتنين بيشتغلوا مع بعض.</p>
   </section>
 
-  <!-- ===== المفهوم ===== -->
-  <section class="section id="concept">
-    <h2>ما هو الأمن السيبراني؟</h2>
-    <p>الأمن السيبراني هو مجموعة من الممارسات والأدوات والسياسات التي تُستخدم لحماية الأنظمة والشبكات والبرامج والبيانات من الهجمات الرقمية. ويهدف في المقام الأول إلى تحقيق ثلاثة أهداف أساسية:</p>
+  <!-- ===== عرض الموضوع ===== -->
+  <section class="section" id="hosting">
+    <h2>عرض الموضوع</h2>
 
     <div class="grid">
       <div class="card">
-        <h3>السرية</h3>
-        <p>ضمان ألا يطّلع على البيانات إلا الأشخاص المصرح لهم بها، بحيث تبقى المعلومات الحساسة بعيدة عن أعين المتطفلين.</p>
+        <h3>أولاً: الاستضافة (Web Hosting)</h3>
+        <p>الاستضافة هي خدمة بتأجرلك مساحة على سيرفر عشان تحط عليها ملفات موقعك (صفحات HTML والصور والملفات التانية). الشركة المسؤولة عن الاستضافة بتخلي السيرفر شغال طول اليوم عشان أي حد يقدر يفتح الموقع في أي وقت.</p>
       </div>
       <div class="card">
-        <h3>السلامة</h3>
-        <p>ضمان أن البيانات صحيحة ولم يتم تعديلها أو تدميرها بشكل غير مشروع، سواء أثناء تخزينها أو أثناء نقلها.</p>
+        <h3>ثانياً: الدومين (Domain Name)</h3>
+        <p>الدومين هو الاسم اللي بنكتبه في المتصفح، زي example.com. السيرفر في الحقيقة له عنوان رقمي اسمه IP، والدومين بيسهّل علينا نفتكر الموقع بدل ما نحفظ أرقام.</p>
       </div>
       <div class="card">
-        <h3>التوافر</h3>
-        <p>ضمان إتاحة الأنظمة والبيانات للمستخدمين الشرعيين في الوقت الذي يحتاجون إليه، دون توقف أو انقطاع.</p>
+        <h3>ثالثاً: نظام DNS</h3>
+        <p>نظام DNS شبه دليل التليفونات. لما بنكتب اسم الموقع، المتصفح بيسأل DNS عن عنوان الـ IP الخاص بالدومين، وبعد كده بيتصل بالسيرفر ويطلب منه الصفحة.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===== التهديدات ===== -->
-  <section class="section id="threats">
-    <h2>أهم التهديدات السيبرانية</h2>
-    <p>تتنوع الهجمات التي يتعرض لها مستخدمو الإنترنت، ومن أكثرها شيوعًا ما يلي:</p>
+  <!-- ===== الخطوات ===== -->
+  <section class="section" id="steps">
+    <h2>خطوات فتح موقع</h2>
+    <ol class="steps">
+      <li>المستخدم يكتب اسم الموقع في المتصفح.</li>
+      <li>المتصفح يسأل DNS عن عنوان الـ IP.</li>
+      <li>المتصفح يتصل بالسيرفر.</li>
+      <li>السيرفر يرجّع الصفحة وتظهر للمستخدم.</li>
+    </ol>
 
-    <div class="grid">
-      <div class="card">
-        <h3>التصيد الاحتيالي</h3>
-        <p>رسائل أو روابط مزيفة تنتحل صفة جهة موثوقة مثل البنك أو شركة شحن، بهدف دفع المستخدم لإدخال كلمة المرور أو بيانات البطاقة.</p>
-      </div>
-      <div class="card">
-        <h3>البرمجيات الخبيثة</h3>
-        <p>برامج تُثبَّت على الجهاز دون علم صاحبه، فتقوم بالتجسس على النشاط أو إتلاف الملفات أو سرقة البيانات.</p>
-      </div>
-      <div class="card">
-        <h3>برامج الفدية</h3>
-        <p>نوع خطير من البرمجيات الخبيثة يشفّر ملفات الضحية بالكامل، ثم يطلب مبلغًا ماليًا مقابل إعادة فك التشفير.</p>
-      </div>
-      <div class="card">
-        <h3>الهندسة الاجتماعية</h3>
-        <p>استغلال الثقة البشرية بدلًا من الثغرات التقنية، عبر اتصال أو رسالة تبدو بريئة لانتزاع معلومات حساسة من الضحية.</p>
-      </div>
-      <div class="card">
-        <h3>هجمات حجب الخدمة</h3>
-        <p>إغراق الخادم بعدد ضخم من الطلبات الوهمية حتى يتوقف عن الاستجابة للمستخدمين الحقيقيين.</p>
-      </div>
-      <div class="card">
-        <h3>كلمات المرور الضعيفة</h3>
-        <p>استخدام كلمة مرور قصيرة أو مكررة بين الحسابات يجعل اختراقها مسألة وقت فقط مع أدوات التخمين الآلي.</p>
-      </div>
-    </div>
+    <figure class="figure">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" role="img" aria-label="رسم يوضح خطوات وصول المستخدم للموقع: المتصفح ثم DNS ثم السيرفر">
+        <rect width="600" height="260" fill="#eef4fb" rx="12"/>
+        <rect x="40" y="80" width="120" height="100" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+        <text x="100" y="125" font-size="16" text-anchor="middle" fill="#1d4ed8">User</text>
+        <text x="100" y="150" font-size="14" text-anchor="middle" fill="#1d4ed8">Browser</text>
+        <rect x="240" y="80" width="120" height="100" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+        <text x="300" y="125" font-size="16" text-anchor="middle" fill="#1d4ed8">DNS</text>
+        <text x="300" y="150" font-size="14" text-anchor="middle" fill="#1d4ed8">example.com</text>
+        <rect x="440" y="80" width="120" height="100" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+        <text x="500" y="125" font-size="16" text-anchor="middle" fill="#1d4ed8">Web Server</text>
+        <text x="500" y="150" font-size="14" text-anchor="middle" fill="#1d4ed8">Hosting</text>
+        <line x1="160" y1="130" x2="240" y2="130" stroke="#1d4ed8" stroke-width="3"/>
+        <polygon points="240,130 230,124 230,136" fill="#1d4ed8"/>
+        <line x1="360" y1="130" x2="440" y2="130" stroke="#1d4ed8" stroke-width="3"/>
+        <polygon points="440,130 430,124 430,136" fill="#1d4ed8"/>
+      </svg>
+      <figcaption>رسم يوضح خطوات وصول المستخدم للموقع: المتصفح ثم DNS ثم السيرفر.</figcaption>
+    </figure>
   </section>
 
-  <!-- ===== جدول ===== -->
-  <section class="section>
-    <h2>مقارنة بين التهديدات وطرق الحماية</h2>
+  <!-- ===== المقارنة ===== -->
+  <section class="section" id="compare">
+    <h2>مقارنة بين الاستضافة والدومين</h2>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>التهديد</th>
-            <th>كيف يحدث</th>
-            <th>كيف تحمي نفسك</th>
+            <th>وجه المقارنة</th>
+            <th>الاستضافة</th>
+            <th>الدومين</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>التصيد الاحتيالي</td>
-            <td>رسالة أو رابط ينتحل صفة جهة موثوقة</td>
-            <td>تحقّق من عنوان المرسل ولا تضغط على الروابط المجهولة</td>
+            <td>التعريف</td>
+            <td>مساحة على سيرفر لتخزين ملفات الموقع</td>
+            <td>اسم الموقع اللي بنكتبه في المتصفح</td>
           </tr>
           <tr>
-            <td>البرمجيات الخبيثة</td>
-            <td>تحميل ملف أو تطبيق من مصدر غير موثوق</td>
-            <td>التحميل من المتاجر الرسمية وتحديث برنامج الحماية</td>
+            <td>مثال</td>
+            <td>سيرفر عليه ملفات الموقع</td>
+            <td>example.com</td>
           </tr>
           <tr>
-            <td>برامج الفدية</td>
-            <td>تشفير الملفات وطلب فدية مالية</td>
-            <td>نسخة احتياطية دورية على قرص خارجي أو سحابة</td>
+            <td>الغرض</td>
+            <td>تشغيل الموقع وإتاحته طول الوقت</td>
+            <td>تسهيل الوصول للموقع</td>
           </tr>
           <tr>
-            <td>الهندسة الاجتماعية</td>
-            <td>استغلال الثقة عبر اتصال أو رسالة مقنعة</td>
-            <td>لا تشارك بياناتك مع أي شخص يطلبها دون تحقق</td>
-          </tr>
-          <tr>
-            <td>حجب الخدمة</td>
-            <td>إغراق الخادم بطلبات وهمية</td>
-            <td>استخدام خدمات حماية وتوزيع الحمل لدى مزود الخدمة</td>
+            <td>التجديد</td>
+            <td>اشتراك شهري أو سنوي</td>
+            <td>تجديد سنوي</td>
           </tr>
         </tbody>
       </table>
     </div>
-  </section>
-
-  <!-- ===== الحماية ===== -->
-  <section class="section id="protect">
-    <h2>نصائح عملية للحماية</h2>
-    <p>لا تحتاج إلى خبرة تقنية لتقلل من خطر تعرضك للاختراق، فبعض العادات البسيطة تصنع فرقًا كبيرًا:</p>
-
-    <ul class="checklist">
-      <li>استخدم كلمة مرور قوية ومختلفة لكل حساب.</li>
-      <li>فعّل التحقق بخطوتين على البريد والحسابات المهمة.</li>
-      <li>لا تضغط على روابط مجهولة المصدر في الرسائل.</li>
-      <li>حدّث نظام التشغيل والتطبيقات بشكل منتظم.</li>
-      <li>احتفظ بنسخة احتياطية من الملفات المهمة.</li>
-      <li>لا تشارك بياناتك الشخصية مع مواقع غير موثوقة.</li>
-    </ul>
 
     <div class="actions">
       <button class="btn" id="welcomeBtn" type="button">رسالة ترحيب للزائر</button>
@@ -526,37 +565,26 @@ tbody tr:nth-child(even) {
     </div>
   </section>
 
-  <!-- ===== الخاتمة ===== -->
-  <section class="section>
-    <h2>الخاتمة</h2>
-    <p>الأمن السيبراني ليس مسؤولية الشركات والحكومات وحدها، بل مسؤولية كل مستخدم للإنترنت. فالوعي بالمخاطر، واتباع العادات الآمنة، والحرص على تحديث الأنظمة، كلها خطوات صغيرة تحمي بياناتك وخصوصيتك من أخطار كبيرة.</p>
-  </section>
-
   <!-- ===== المراجع ===== -->
-  <section class="section id="refs">
+  <section class="section" id="refs">
     <h2>المراجع</h2>
     <div id="refsBody">
-      <div class="grid">
-        <div class="card">
-          <h3>إطار NIST للأمن السيبراني</h3>
-          <p>الإطار المرجعي العالمي لإدارة مخاطر الأمن السيبراني.</p>
-          <p><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener" style="color:var(--brand);">www.nist.gov/cyberframework</a></p>
-        </div>
-        <div class="card">
-          <h3>منظمة OWASP</h3>
-          <p>مراجع مفتوحة عن ثغرات تطبيقات الويب وطرق الحماية منها.</p>
-          <p><a href="https://owasp.org/" target="_blank" rel="noopener" style="color:var(--brand);">owasp.org</a></p>
-        </div>
-      </div>
+      <ul class="refs">
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/What_is_a_domain_name" target="_blank" rel="noopener">MDN Web Docs: What is a domain name?</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/What_is_a_web_server" target="_blank" rel="noopener">MDN Web Docs: What is a web server?</a></li>
+        <li><a href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank" rel="noopener">Cloudflare: What is DNS?</a></li>
+        <li><a href="https://www.cloudflare.com/learning/hosting/what-is-web-hosting/" target="_blank" rel="noopener">Cloudflare: What is web hosting?</a></li>
+      </ul>
     </div>
   </section>
+
 </div>
 
 <!-- ===== التذييل ===== -->
 <footer class="footer">
   <div class="container">
-    <p>إعداد الطالب: <strong>اسلام محمد الشحات احمد</strong> — الرقم المرجعي: <strong>2502137</strong></p>
-    <p>صفحة بحثية تعليمية — 2026</p>
+    <p>إعداد الطالب: <strong>إسلام محمد الشحات أحمد</strong> — الرقم الجامعي: <strong>2502137</strong></p>
+    <p>صفحة بحثية — 2026</p>
   </div>
 </footer>
 
@@ -581,10 +609,10 @@ var welcomeBox = document.getElementById("welcomeBox");
 var welcomeText = document.getElementById("welcomeText");
 
 var messages = [
-  "أهلًا بك في صفحة الأمن السيبراني! نتمنى لك قراءة ممتعة.",
-  "هل تعلم أن كلمة مرور قوية هي أبسط خطوة لحماية حساباتك؟",
-  "لا تضغط على أي رابط قبل أن تتأكد من مصدره.",
-  "شكرًا لزيارتك! تذكّر: الوعي هو خط الدفاع الأول."
+  "أهلًا بك في صفحة استضافة المواقع والدومينات! نتمنى لك قراءة مفيدة.",
+  "هل تعلم أن الدومين هو مجرد اسم سهل، أما السيرفر فله عنوان رقمي اسمه IP؟",
+  "نظام DNS هو اللي بيترجم اسم الموقع لعنوان السيرفر في أجزاء من الثانية.",
+  "شكرًا لزيارتك! لو حابب تعرف أكتر، ابدأ من قسم المقدمة."
 ];
 
 var counter = 0;
@@ -606,7 +634,6 @@ refsBtn.addEventListener("click", function () {
     refsBody.style.display = "none";
   }
 });
-
 </script>
 
 </body>
